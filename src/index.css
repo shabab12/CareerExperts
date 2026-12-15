@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-white text-ink font-sans leading-arabic; }
+  /* Arabic: never letter-space, it breaks letter joins */
+  h1, h2, h3, h4 { letter-spacing: 0; line-height: 1.35; }
+  ::selection { @apply bg-accent text-white; }
+}
+
+@layer components {
+  .eyebrow { @apply text-sm font-bold text-accent; }
+  .btn { @apply inline-flex items-center gap-3 rounded-full px-7 py-3.5 font-medium transition-colors duration-300; }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-white hover:text-ink; }
+  .btn-dark { @apply btn bg-ink text-white hover:bg-accent; }
+  .link-arrow { @apply inline-flex items-center gap-2 font-medium; }
+  .link-arrow .arrow { @apply transition-transform duration-300; }
+  .link-arrow:hover .arrow, .group:hover .arrow { transform: translateX(-6px); }
+  [dir="ltr"] .link-arrow:hover .arrow, [dir="ltr"] .group:hover .arrow { transform: translateX(6px); }
+  /* word-reveal mask */
+  .rw { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.08em; }
+  .rw > span { display: inline-block; will-change: transform; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
